@@ -159,7 +159,7 @@
   <header>
     <p class="eyebrow">Sim Golf Hub</p>
     <h1>Privacy Policy</h1>
-    <p class="dateline">Last updated November 13, 2026</p>
+    <p class="dateline">Last updated December 8, 2026</p>
   </header>
 
   <div class="summary">
@@ -186,6 +186,8 @@
       <li>It does not upload your settings, layouts, macros, or activity anywhere.</li>
       <li>It does not record your screen. Mirrors (below) go live to your own devices and are never
           saved.</li>
+      <li>It does not record or keep sound. Voice control (below) is off until you turn it on,
+          recognizes speech on your PC, and keeps only the words it heard.</li>
       <li>It does not contain advertising, and it does not sell or share information with anyone.</li>
       <li>It does not use cookies or tracking technologies to profile you.</li>
     </ul>
@@ -252,6 +254,13 @@
             <td>Appearance, and the named actions used by the layout editor.</td>
           </tr>
           <tr>
+            <td>What voice control heard, only if you turned it on — the words it heard with the wake
+                phrase or while push&#8209;to&#8209;talk was held, how sure it was, and what it did;
+                the last 50 for each profile</td>
+            <td><code>voice-heard.json</code></td>
+            <td>So a profile's What it heard can show why a request worked or didn't.</td>
+          </tr>
+          <tr>
             <td>Window position and size</td>
             <td><code>window.json</code></td>
             <td>So the app window reopens where you left it.</td>
@@ -292,6 +301,24 @@
     <p>Windows normally draws a yellow border around a window that is being captured. On Windows 11
     the app turns that border off; the Microsoft Store version asks you first, and you can change
     the answer later in Windows Settings.</p>
+
+    <h3>Voice control</h3>
+    <p>Voice control lets you ask for things out loud, such as “hey caddie, seven iron”. It is
+    <strong>off until you turn it on</strong>, with the Listen switch on a profile's Voice tab. While
+    that profile is loaded, the app listens to your microphone for the wake phrase or, if you choose
+    in <strong>Config → Voice</strong>, only while you hold the push&#8209;to&#8209;talk key. Windows
+    shows its microphone icon in the taskbar whenever the microphone is in use, and the Microsoft
+    Store version asks your permission the first time.</p>
+    <p>The speech recognizer comes with the app and runs <strong>on your PC</strong>. Sound is never
+    sent anywhere and never saved: it is held in memory only as long as it takes to recognize.
+    Speech without the wake phrase is ignored, unless push&#8209;to&#8209;talk is held. What the app
+    keeps is words: each thing it heard with the wake phrase, or while push&#8209;to&#8209;talk was
+    held, how sure it was, and what it did. The last 50 for each profile are in
+    <code>voice-heard.json</code>, where the profile's <strong>What it heard</strong> shows them, and
+    the same lines go in the local logs.</p>
+    <p>Two buttons open the microphone for a moment when you press them: <strong>Test the
+    mic</strong> in Config → Voice, which shows its level, and the microphone button beside a
+    command's phrase, which listens once and shows what it heard. Neither keeps any sound.</p>
 
     <h3>Optional diagnostic logging</h3>
     <p>The app has a diagnostic setting, <strong>off by default</strong>, that records the individual
@@ -364,13 +391,18 @@
       <li><strong>See everything the app has stored</strong> — <strong>Config → Data → Open
           folder</strong>. It is all plain files, readable and deletable.</li>
       <li><strong>Erase it</strong> — <strong>Config → Data → Reset all data</strong> deletes your
-          settings, profiles and layouts and starts fresh. To remove everything, delete the folder
+          settings, profiles and layouts, and what voice control heard, and starts fresh. To remove everything, delete the folder
           yourself while the app is closed.</li>
       <li><strong>Control who can connect</strong> — the pairing PIN under <strong>Config →
           Network</strong> can be changed or required, so only a device you have given it to can
           send input.</li>
       <li><strong>Stop mirroring</strong> — Mirroring is off unless you turn it on, on a profile's
           Mirrors tab. Turning it off there stops all capture for that profile at once.</li>
+      <li><strong>Stop voice control</strong> — it is off unless you turn on a profile's Listen
+          switch, on its Voice tab, and turning that off closes the microphone for that profile.
+          <strong>Clear</strong> on its What it heard empties that list; the local logs keep their
+          copy until they roll over or you delete them. Windows' microphone privacy settings can
+          block the app at any time.</li>
       <li><strong>Stop the diagnostic logging</strong> — it is off unless you turn it on, and can be
           turned off again at any time.</li>
       <li><strong>Stop the version check</strong> — there is no in&#8209;app switch for it, but
